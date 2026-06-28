@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Платформа Заданий по Информатике</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Страница входа -->
+        <div id="loginPage" class="page active">
+            <div class="login-box">
+                <h1>📚 Платформа Заданий</h1>
+                <p class="subtitle">Управление заданиями по информатике</p>
+                
+                <div class="login-form">
+                    <div class="form-group">
+                        <label for="username">Имя пользователя:</label>
+                        <input type="text" id="username" placeholder="Введите ваше имя">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Пароль:</label>
+                        <input type="password" id="password" placeholder="Введите пароль">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="role">Роль:</label>
+                        <select id="role">
+                            <option value="student">👤 Ученик</option>
+                            <option value="teacher">👨‍🏫 Учитель</option>
+                        </select>
+                    </div>
+                    
+                    <button onclick="login()" class="btn btn-primary">Войти</button>
+                    <button onclick="toggleRegister()" class="btn btn-secondary">Регистрация</button>
+                </div>
+                
+                <div id="registerForm" class="register-form" style="display: none;">
+                    <h2>Регистрация</h2>
+                    <div class="form-group">
+                        <label for="regUsername">Имя пользователя:</label>
+                        <input type="text" id="regUsername" placeholder="Выберите имя">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regPassword">Пароль:</label>
+                        <input type="password" id="regPassword" placeholder="Введите пароль">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regRole">Роль:</label>
+                        <select id="regRole">
+                            <option value="student">👤 Ученик</option>
+                            <option value="teacher">👨‍🏫 Учитель</option>
+                        </select>
+                    </div>
+                    
+                    <button onclick="register()" class="btn btn-primary">Зарегистрироваться</button>
+                    <button onclick="toggleRegister()" class="btn btn-secondary">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница ученика -->
+        <div id="studentPage" class="page">
+            <header>
+                <h1>📚 Мои Задания</h1>
+                <button onclick="logout()" class="btn btn-logout">Выход</button>
+            </header>
+            
+            <div class="student-content">
+                <div class="info-card">
+                    <p>Пользователь: <strong id="studentName"></strong></p>
+                </div>
+                
+                <div class="assignments-grid" id="studentAssignments">
+                    <!-- Задания будут загружены здесь -->
+                </div>
+            </div>
+
+            <!-- Модальное окно для просмотра задания -->
+            <div id="assignmentModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal()">&times;</span>
+                    <h2 id="assignmentTitle"></h2>
+                    <p id="assignmentDescription"></p>
+                    <p><strong>Дата публикации:</strong> <span id="assignmentDate"></span></p>
+                    <p><strong>Статус:</strong> <span id="assignmentStatus"></span></p>
+                    
+                    <div id="submissionSection">
+                        <h3>Отправить решение:</h3>
+                        <textarea id="solutionText" placeholder="Введите ваше решение..."></textarea>
+                        <button onclick="submitSolution()" class="btn btn-primary">Отправить</button>
+                    </div>
+                    
+                    <div id="gradeSection" style="display: none;">
+                        <h3>Ваша оценка:</h3>
+                        <p><strong>Оценка:</strong> <span id="studentGrade"></span></p>
+                        <p><strong>Комментарий:</strong> <span id="studentComment"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница учителя -->
+        <div id="teacherPage" class="page">
+            <header>
+                <h1>👨‍🏫 Панель Учителя</h1>
+                <button onclick="logout()" class="btn btn-logout">Выход</button>
+            </header>
+            
+            <div class="teacher-content">
+                <div class="info-card">
+                    <p>Учитель: <strong id="teacherName"></strong></p>
+                </div>
+
+                <!-- Создание нового задания -->
+                <div class="create-assignment-box">
+                    <h2>➕ Создать новое задание</h2>
+                    <div class="form-group">
+                        <label for="newAssignmentTitle">Название:</label>
+                        <input type="text" id="newAssignmentTitle" placeholder="Название задания">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newAssignmentDesc">Описание:</label>
+                        <textarea id="newAssignmentDesc" placeholder="Описание задания..."></textarea>
+                    </div>
+                    
+                    <button onclick="createAssignment()" class="btn btn-primary">Опубликовать задание</button>
+                </div>
+
+                <!-- Список заданий и решений -->
+                <div class="assignments-list">
+                    <h2>📋 Мои Задания</h2>
+                    <div id="teacherAssignments">
+                        <!-- Задания будут загружены здесь -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Модальное окно для просмотра решений -->
+            <div id="solutionsModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close" onclick="closeSolutionsModal()">&times;</span>
+                    <h2 id="solutionAssignmentTitle"></h2>
+                    
+                    <div id="solutionsList">
+                        <!-- Решения будут загружены здесь -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Модальное окно для оценивания -->
+            <div id="gradeModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <span class="close" onclick="closeGradeModal()">&times;</span>
+                    <h2>Оценить решение</h2>
+                    
+                    <div class="student-solution-view">
+                        <p><strong>Ученик:</strong> <span id="gradingStudentName"></span></p>
+                        <p><strong>Решение:</strong></p>
+                        <pre id="gradingSolution"></pre>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gradeInput">Оценка (1-5):</label>
+                        <input type="number" id="gradeInput" min="1" max="5" placeholder="Оценка">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="commentInput">Комментарий:</label>
+                        <textarea id="commentInput" placeholder="Ваш комментарий..."></textarea>
+                    </div>
+                    
+                    <button onclick="saveGrade()" class="btn btn-primary">Сохранить оценку</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
